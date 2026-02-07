@@ -1,26 +1,189 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #1A8D42;
+  --color-background-light: #f6f8f7;
+  --color-background-dark: #112117;
+  --font-display: "Manrope", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  --background: #f6f8f7;
+  --foreground: #111714;
+  --primary: #1A8D42;
+  --primary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #112117;
+  --foreground: #ffffff;
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-[var(--font-display)] antialiased;
+    min-height: 100dvh;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Container queries support */
+@supports (container-type: inline-size) {
+  .hero-container {
+    container-type: inline-size;
+  }
+}
+
+/* Glass Card Effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-card {
+  background: rgba(17, 33, 23, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Image Loading Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  pointer-events: none;
+}
+
+/* Print Styles for PDF Download */
+@media print {
+  /* Hide navigation and non-essential elements */
+  nav,
+  footer,
+  .no-print,
+  button,
+  .floating-chat,
+  .breadcrumb,
+  .related-products,
+  .lightbox {
+    display: none !important;
+  }
+
+  /* Optimize for printing */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Remove shadows and adjust colors for print */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Reset backgrounds to white for print */
+  .bg-gray-50,
+  .bg-gray-100,
+  .dark\:bg-gray-900,
+  .dark\:bg-gray-800 {
+    background: white !important;
+    border-color: #e5e7eb !important;
+  }
+
+  /* Ensure colored backgrounds print properly */
+  .bg-\[\#1A8D42\]\/10,
+  .from-\[\#1A8D42\]\/5 {
+    background: #f0fdf4 !important;
+  }
+
+  .from-orange-50 {
+    background: #fff7ed !important;
+  }
+
+  /* Ensure page breaks are clean */
+  section {
+    page-break-inside: avoid;
+  }
+
+  /* Don't break ingredients/indications lists */
+  ul {
+    page-break-inside: avoid;
+  }
+
+  /* Adjust margins for print */
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+
+  /* Make main content full width for print */
+  .lg\:w-\[45\%\],
+  .lg\:w-\[55\%\] {
+    width: 100% !important;
+  }
+
+  /* Stack layout vertically for print */
+  .lg\:flex {
+    display: block !important;
+  }
+
+  /* Remove sticky positioning */
+  .sticky,
+  .lg\:sticky {
+    position: static !important;
+  }
+
+  /* Adjust image size for print */
+  .aspect-\[4\/3\] {
+    max-height: 400px !important;
+  }
+
+  /* Show all text, no truncation */
+  .truncate,
+  .line-clamp-1 {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  /* Show print-only elements */
+  .print\:block {
+    display: block !important;
+  }
+
+  /* Add Petricore branding header on print */
+  @page {
+    @top-center {
+      content: "Petricore Wellness - Product Information";
+    }
+  }
 }
