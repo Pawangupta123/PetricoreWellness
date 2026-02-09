@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude mcp config with secrets
+.mcp.json
+.claude/settings.local.json
