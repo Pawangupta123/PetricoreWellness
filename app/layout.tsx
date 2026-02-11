@@ -113,7 +113,17 @@ const jsonLd = {
         email: "petricorwellness@gmail.com",
         contactType: "customer service",
       },
-      sameAs: [],
+      sameAs: [
+        "https://wa.me/917220021122",
+      ],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "A/P – Shingori, Tal – Shevgaon",
+        addressLocality: "Ahmednagar",
+        addressRegion: "Maharashtra",
+        postalCode: "414502",
+        addressCountry: "IN",
+      },
     },
     {
       "@type": "WebSite",
