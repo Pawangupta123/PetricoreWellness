@@ -3,7 +3,6 @@
 import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { supabase } from '@/shared/lib/supabase';
 
 interface UploadedImage {
   url: string;
@@ -26,23 +25,29 @@ export function ImageUploader({ productSlug, existingImages, onImagesChange }: I
     const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
     const path = `${productSlug}/${Date.now()}-${index}.${ext}`;
 
-    const { error } = await supabase.storage
-      .from('product-images')
-      .upload(path, file, {
-        contentType: file.type,
-        upsert: true,
+    try {
+      // Upload via API route (uses admin client to bypass RLS)
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('path', path);
+
+      const response = await fetch('/api/admin/upload-image', {
+        method: 'POST',
+        body: formData,
       });
 
-    if (error) {
+      if (!response.ok) {
+        const error = await response.json();
+        console.error('Upload error:', error);
+        return null;
+      }
+
+      const data = await response.json();
+      return { url: data.url, path: data.path };
+    } catch (error) {
       console.error('Upload error:', error);
       return null;
     }
-
-    const { data: urlData } = supabase.storage
-      .from('product-images')
-      .getPublicUrl(path);
-
-    return { url: urlData.publicUrl, path };
   };
 
   const handleFiles = async (files: FileList) => {

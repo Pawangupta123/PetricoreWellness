@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
         pathname: "/storage/v1/object/public/**",
       },
     ],
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment',
+    // Disable image optimization for Supabase images to avoid private IP issues
+    unoptimized: process.env.NODE_ENV === 'development',
   },
   async headers() {
     return [

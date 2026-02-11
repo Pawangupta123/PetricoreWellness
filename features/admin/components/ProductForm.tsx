@@ -35,9 +35,16 @@ export function ProductForm({ product, categories }: ProductFormProps) {
     image_url: product?.image_url || '',
   });
 
-  const [images, setImages] = useState<string[]>(
-    product?.image_url ? [product.image_url] : []
-  );
+  const [images, setImages] = useState<string[]>(() => {
+    // Load from product_images table if available (multiple images)
+    if (product?.images && product.images.length > 0) {
+      return product.images
+        .sort((a, b) => a.sort_order - b.sort_order)
+        .map(img => img.image_url);
+    }
+    // Fallback to single image_url field
+    return product?.image_url ? [product.image_url] : [];
+  });
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -135,6 +142,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
       const body = {
         ...form,
         image_url: images[0] || '',
+        images: images, // Send all images to API
         indications: indicationTags.join('|'),
         side_effects: sideEffectTags.join('|'),
         precautions: precautionTags.join('|'),

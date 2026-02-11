@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/shared/lib/supabase';
+import { supabaseAdmin } from '@/shared/lib/supabase-admin';
 import { createSlug } from '@/features/admin/lib/slug';
 import { parseComposition } from '@/features/admin/lib/ingredient-parser';
 
@@ -10,7 +10,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('products')
       .select('*, product_images(*)')
       .eq('id', id)
@@ -61,7 +61,7 @@ export async function PUT(
     if (body.precautions !== undefined) updateData.precautions = body.precautions;
     if (body.storage_instructions !== undefined) updateData.storage_instructions = body.storage_instructions;
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('products')
       .update(updateData)
       .eq('id', id)
@@ -69,6 +69,24 @@ export async function PUT(
       .single();
 
     if (error) throw error;
+
+    // Update product_images table if images array is provided
+    if (body.images !== undefined && Array.isArray(body.images)) {
+      // Delete existing product images
+      await supabaseAdmin.from('product_images').delete().eq('product_id', id);
+
+      // Insert new images
+      if (body.images.length > 0) {
+        const imageRecords = body.images.map((url: string, index: number) => ({
+          product_id: id,
+          image_url: url,
+          sort_order: index,
+          is_primary: index === 0,
+        }));
+
+        await supabaseAdmin.from('product_images').insert(imageRecords);
+      }
+    }
 
     return NextResponse.json({ product: data });
   } catch (err) {
@@ -88,7 +106,7 @@ export async function DELETE(
     const { id } = await params;
 
     // Get product first (for slug to delete images)
-    const { data: product } = await supabase
+    const { data: product } = await supabaseAdmin
       .from('products')
       .select('slug')
       .eq('id', id)
@@ -96,21 +114,21 @@ export async function DELETE(
 
     // Delete product images from storage
     if (product?.slug) {
-      const { data: files } = await supabase.storage
+      const { data: files } = await supabaseAdmin.storage
         .from('product-images')
         .list(product.slug);
 
       if (files && files.length > 0) {
         const paths = files.map((f) => `${product.slug}/${f.name}`);
-        await supabase.storage.from('product-images').remove(paths);
+        await supabaseAdmin.storage.from('product-images').remove(paths);
       }
     }
 
     // Delete product_images records
-    await supabase.from('product_images').delete().eq('product_id', id);
+    await supabaseAdmin.from('product_images').delete().eq('product_id', id);
 
     // Delete product
-    const { error } = await supabase.from('products').delete().eq('id', id);
+    const { error } = await supabaseAdmin.from('products').delete().eq('id', id);
     if (error) throw error;
 
     return NextResponse.json({ success: true });

@@ -452,7 +452,7 @@ export function ProductDetail({ product, relatedProducts }: ProductDetailProps) 
                 className="flex gap-3 mt-6 no-print"
               >
                 <a
-                  href={`https://wa.me/917220021122?text=${encodeURIComponent(`Hi, I'm interested in *${product.name}*${product.composition ? `\n\nComposition: ${product.composition}` : ''}\n\nPlease provide more details about this product.`)}`}
+                  href={`https://wa.me/918769565487?text=${encodeURIComponent(`Hi, I'm interested in *${product.name}*${product.composition ? `\n\nComposition: ${product.composition}` : ''}\n\nPlease provide more details about this product.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-[#1A8D42] hover:bg-[#157435] py-3.5 rounded-xl text-white font-bold text-[13px] flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#1A8D42]/20"
