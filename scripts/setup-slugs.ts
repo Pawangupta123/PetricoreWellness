@@ -1,5 +1,3 @@
-const SUPABASE_URL = 'https://itnjzcbawqaolmwmyjky.supabase.co';
-const SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0bmp6Y2Jhd3Fhb2xtd215amt5Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2OTUwMTM3MSwiZXhwIjoyMDg1MDc3MzcxfQ.36y7h5KNjIOLLaQnW2TInH-1adS2EvUyc5vDm_N7h_E';
 
 async function runSQL(sql: string) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/`, {
