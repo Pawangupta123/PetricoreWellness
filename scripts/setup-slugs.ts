@@ -1,3 +1,26 @@
+import fs from 'fs';
+import path from 'path';
+
+// Load env vars from .env.local
+const envPath = path.resolve(__dirname, '../.env.local');
+const envContent = fs.readFileSync(envPath, 'utf-8');
+for (const line of envContent.split('\n')) {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith('#')) continue;
+  const eqIndex = trimmed.indexOf('=');
+  if (eqIndex === -1) continue;
+  const key = trimmed.slice(0, eqIndex).trim();
+  const value = trimmed.slice(eqIndex + 1).trim();
+  process.env[key] = value;
+}
+
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+
+if (!SUPABASE_URL || !SERVICE_KEY) {
+  console.error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local');
+  process.exit(1);
+}
 
 async function runSQL(sql: string) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/`, {
@@ -44,7 +67,7 @@ async function main() {
       console.log('\n❌ slug column does not exist yet.');
       console.log('\n👉 Bhai, Supabase Dashboard pe jaa aur yeh SQL run kar:\n');
       console.log('   ALTER TABLE products ADD COLUMN slug TEXT UNIQUE;\n');
-      console.log('   SQL Editor: https://supabase.com/dashboard/project/itnjzcbawqaolmwmyjky/sql/new\n');
+      console.log('   Open Supabase Dashboard → SQL Editor and run this query.\n');
       console.log('Uske baad phir se yeh script run karna: npx tsx scripts/setup-slugs.ts');
       return;
     }
