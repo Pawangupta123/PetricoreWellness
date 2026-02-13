@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description: 'Browse our complete range of pharmaceutical tablets and healthcare products.',
   },
   alternates: {
-    canonical: '/products',
+    canonical: 'https://petricorwellness.com/products',
   },
 };
 
@@ -50,8 +50,38 @@ export default async function ProductsPage() {
     getCategories(),
   ]);
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://petricorwellness.com';
+
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Petricor Wellness Pharmaceutical Products',
+    description: 'Complete range of pharmaceutical tablets and healthcare products by Petricor Wellness.',
+    numberOfItems: products.length,
+    itemListElement: products.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.name,
+        description: product.short_description || product.full_description,
+        url: `${siteUrl}/products/${product.slug || product.id}`,
+        image: product.image_url || `${siteUrl}/logo.png`,
+        brand: {
+          '@type': 'Brand',
+          name: 'Petricor Wellness',
+        },
+        category: product.category,
+      },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <Navbar />
       <ProductsClient products={products} categories={categories} />
       <BottomNav />

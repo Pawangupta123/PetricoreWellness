@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     "Petricor Wellness is a trusted pharmaceutical company offering high-quality tablets, capsules & healthcare products. WHO-GMP certified. Committed to Health.",
   icons: {
     icon: [
-      { url: "/logo.png", sizes: "any" },
-      { url: "/logo.png", sizes: "32x32", type: "image/png" },
-      { url: "/logo.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: "/logo.png",
-    shortcut: "/logo.png",
+    apple: "/icon-192.png",
+    shortcut: "/favicon.ico",
   },
   keywords: [
     "Petricor Wellness",

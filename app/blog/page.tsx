@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     images: ['/logo.png'],
   },
   alternates: {
-    canonical: '/blog',
+    canonical: 'https://petricorwellness.com/blog',
   },
 };
 

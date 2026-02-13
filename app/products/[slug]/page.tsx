@@ -51,6 +51,20 @@ async function getRelatedProducts(category: string, currentId: string) {
   return data || [];
 }
 
+// Pre-render all product pages at build time for SEO indexing
+export async function generateStaticParams() {
+  const { data: products } = await supabase
+    .from('products')
+    .select('slug');
+
+  return (products || []).map((product) => ({
+    slug: product.slug,
+  }));
+}
+
+// Revalidate product pages every 1 hour (ISR)
+export const revalidate = 3600;
+
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -65,21 +79,44 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const description =
     product.short_description ||
-    `${product.name} by Petricor Wellness. ${product.composition ? `Composition: ${product.composition}.` : ''} Quality pharmaceutical product.`;
+    `${product.name} by Petricor Wellness. ${product.composition ? `Composition: ${product.composition}.` : ''} ${product.indications ? `Uses: ${product.indications.split('|').slice(0, 3).join(', ')}.` : ''} Quality pharmaceutical product.`;
+
+  // Build rich keywords from product data
+  const keywords: string[] = [
+    product.name,
+    `${product.name} tablet`,
+    `${product.name} uses`,
+    `${product.name} side effects`,
+    `${product.name} composition`,
+    `${product.name} price`,
+    `${product.name} dosage`,
+    `buy ${product.name}`,
+    `${product.name} Petricor Wellness`,
+    product.category,
+    'Petricor Wellness',
+  ];
+  // Add composition keywords (e.g. "Methylcobalamin tablet")
+  if (product.composition) {
+    product.composition.split('+').forEach((comp: string) => {
+      const trimmed = comp.trim();
+      if (trimmed) {
+        keywords.push(trimmed);
+        keywords.push(`${trimmed} tablet`);
+      }
+    });
+  }
+  // Add indication keywords (e.g. "vitamin B12 deficiency treatment")
+  if (product.indications) {
+    product.indications.split('|').forEach((ind: string) => {
+      const trimmed = ind.trim();
+      if (trimmed) keywords.push(trimmed);
+    });
+  }
 
   return {
-    title: `${product.name} Tablet - ${product.category} | Buy ${product.name} by Petricor Wellness`,
+    title: `${product.name} - Uses, Composition, Side Effects & Dosage | Petricor Wellness`,
     description,
-    keywords: [
-      product.name,
-      `${product.name} tablet`,
-      `${product.name} uses`,
-      `${product.name} composition`,
-      `${product.name} Petricor Wellness`,
-      product.category,
-      'pharmaceutical product',
-      'Petricor Wellness',
-    ],
+    keywords,
     openGraph: {
       title: `${product.name} | Petricor Wellness`,
       description,
@@ -92,7 +129,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       description,
     },
     alternates: {
-      canonical: `/products/${product.slug || slug}`,
+      canonical: `https://petricorwellness.com/products/${product.slug || slug}`,
     },
   };
 }
@@ -126,6 +163,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
     },
     category: product.category,
     url: `${siteUrl}/products/${product.slug}`,
+    ...(product.composition && { additionalProperty: { '@type': 'PropertyValue', name: 'Composition', value: product.composition } }),
+    ...(product.dosage && { dosageForm: product.dosage }),
     offers: {
       '@type': 'Offer',
       availability: 'https://schema.org/InStock',

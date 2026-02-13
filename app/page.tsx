@@ -24,8 +24,35 @@ async function getFeaturedProducts() {
 export default async function Home() {
   const featuredProducts = await getFeaturedProducts();
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://petricorwellness.com';
+
+  const featuredProductsJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Featured Pharmaceutical Products by Petricor Wellness',
+    itemListElement: featuredProducts.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.name,
+        description: product.short_description || product.full_description,
+        url: `${siteUrl}/products/${product.slug || product.id}`,
+        image: product.image_url || `${siteUrl}/logo.png`,
+        brand: {
+          '@type': 'Brand',
+          name: 'Petricor Wellness',
+        },
+      },
+    })),
+  };
+
   return (
     <div className="bg-[#f6f8f7] dark:bg-[#112117] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(featuredProductsJsonLd) }}
+      />
       <Navbar />
       <Hero />
       <FeaturedProducts products={featuredProducts} />

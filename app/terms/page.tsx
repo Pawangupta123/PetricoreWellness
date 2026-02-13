@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   alternates: {
-    canonical: '/terms',
+    canonical: 'https://petricorwellness.com/terms',
   },
 };
 

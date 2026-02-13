@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     images: ['/logo.png'],
   },
   alternates: {
-    canonical: '/distributors',
+    canonical: 'https://petricorwellness.com/distributors',
   },
 };
 

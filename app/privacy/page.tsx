@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   alternates: {
-    canonical: '/privacy',
+    canonical: 'https://petricorwellness.com/privacy',
   },
 };
 
