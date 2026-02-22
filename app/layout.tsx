@@ -8,12 +8,14 @@ const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://petricorwellness.com";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://petricorwellness.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Petricor Wellness | Quality Pharmaceutical Products - Committed to Health",
+    default:
+      "Petricor Wellness | Quality Pharmaceutical Products - Committed to Health",
     template: "%s | Petricor Wellness",
   },
   description:
@@ -113,9 +115,7 @@ const jsonLd = {
         email: "petricorwellness@gmail.com",
         contactType: "customer service",
       },
-      sameAs: [
-        "https://wa.me/917220021122",
-      ],
+      sameAs: ["https://wa.me/918769565487"],
       address: {
         "@type": "PostalAddress",
         streetAddress: "A/P – Shingori, Tal – Shevgaon",
@@ -157,7 +157,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${manrope.variable} font-[var(--font-display)] antialiased`}>
+      <body
+        className={`${manrope.variable} font-[var(--font-display)] antialiased`}
+      >
         {children}
       </body>
     </html>

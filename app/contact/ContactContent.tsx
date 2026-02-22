@@ -10,13 +10,14 @@ const contactInfo = [
   {
     icon: "location_on",
     label: "Address",
-    value: "A/P – Shingori, Tal – Shevgaon, Dist. – Ahmednagar, Maharashtra, PIN – 414502",
+    value:
+      "A/P – Shingori, Tal – Shevgaon, Dist. – Ahmednagar, Maharashtra, PIN – 414502",
   },
   {
     icon: "call",
     label: "Phone",
-    value: "+91 7220021122",
-    href: "tel:+917220021122",
+    value: "+91 8769565487",
+    href: "tel:+91 8769565487",
   },
   {
     icon: "mail",

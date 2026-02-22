@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { Navbar } from '@/features/home/components/Navbar';
-import { BottomNav } from '@/features/home/components/BottomNav';
-import { Footer } from '@/shared/components/layout/Footer';
+import { BottomNav } from "@/features/home/components/BottomNav";
+import { Navbar } from "@/features/home/components/Navbar";
+import { Footer } from "@/shared/components/layout/Footer";
+import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function PrivacyContent() {
   return (
@@ -18,7 +18,9 @@ export default function PrivacyContent() {
           className="max-w-7xl mx-auto"
         >
           <p className="text-white/70 text-[11px] font-medium tracking-wide mb-4">
-            <Link href="/" className="hover:text-white">Home</Link>
+            <Link href="/" className="hover:text-white">
+              Home
+            </Link>
             <span className="mx-1.5">/</span>
             <span className="text-white">Privacy Policy</span>
           </p>
@@ -40,7 +42,8 @@ export default function PrivacyContent() {
         >
           <h2>1. Information We Collect</h2>
           <p>
-            At Petricor Wellness, we collect information that you provide directly to us, including:
+            At Petricor Wellness, we collect information that you provide
+            directly to us, including:
           </p>
           <ul>
             <li>Name, email address, phone number when you contact us</li>
@@ -61,26 +64,35 @@ export default function PrivacyContent() {
 
           <h2>3. Information Sharing</h2>
           <p>
-            We do not sell or rent your personal information to third parties. We may share your information:
+            We do not sell or rent your personal information to third parties.
+            We may share your information:
           </p>
           <ul>
-            <li>With authorized distributors to fulfill your product inquiries</li>
-            <li>With service providers who assist in our operations (e.g., email services)</li>
+            <li>
+              With authorized distributors to fulfill your product inquiries
+            </li>
+            <li>
+              With service providers who assist in our operations (e.g., email
+              services)
+            </li>
             <li>When required by law or to protect our rights</li>
             <li>In connection with a business transfer or merger</li>
           </ul>
 
           <h2>4. Data Security</h2>
           <p>
-            We implement appropriate technical and organizational measures to protect your personal information
-            against unauthorized access, alteration, disclosure, or destruction. However, no internet transmission
-            is completely secure, and we cannot guarantee absolute security.
+            We implement appropriate technical and organizational measures to
+            protect your personal information against unauthorized access,
+            alteration, disclosure, or destruction. However, no internet
+            transmission is completely secure, and we cannot guarantee absolute
+            security.
           </p>
 
           <h2>5. Cookies and Tracking</h2>
           <p>
-            We use cookies and similar tracking technologies to improve user experience, analyze site traffic,
-            and understand user preferences. You can control cookies through your browser settings.
+            We use cookies and similar tracking technologies to improve user
+            experience, analyze site traffic, and understand user preferences.
+            You can control cookies through your browser settings.
           </p>
 
           <h2>6. Your Rights</h2>
@@ -95,38 +107,42 @@ export default function PrivacyContent() {
 
           <h2>7. Third-Party Links</h2>
           <p>
-            Our website may contain links to third-party websites. We are not responsible for the privacy
-            practices of these external sites. We encourage you to review their privacy policies.
+            Our website may contain links to third-party websites. We are not
+            responsible for the privacy practices of these external sites. We
+            encourage you to review their privacy policies.
           </p>
 
           <h2>8. Children&apos;s Privacy</h2>
           <p>
-            Our services are not directed to individuals under 18 years of age. We do not knowingly collect
-            personal information from children.
+            Our services are not directed to individuals under 18 years of age.
+            We do not knowingly collect personal information from children.
           </p>
 
           <h2>9. Changes to This Policy</h2>
           <p>
-            We may update this Privacy Policy from time to time. We will notify you of any changes by posting
-            the new policy on this page and updating the &quot;Last updated&quot; date.
+            We may update this Privacy Policy from time to time. We will notify
+            you of any changes by posting the new policy on this page and
+            updating the &quot;Last updated&quot; date.
           </p>
 
           <h2>10. Contact Us</h2>
           <p>
-            If you have questions about this Privacy Policy or our data practices, please contact us:
+            If you have questions about this Privacy Policy or our data
+            practices, please contact us:
           </p>
           <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 not-prose">
             <p className="text-[13px] font-semibold text-[#111814] dark:text-white mb-2">
               Petricor Wellness
             </p>
             <p className="text-[12px] text-gray-600 dark:text-gray-400">
-              A/P – Shingori, Tal – Shevgaon, Dist – Ahmednagar, Maharashtra - 414502
+              A/P – Shingori, Tal – Shevgaon, Dist – Ahmednagar, Maharashtra -
+              414502
             </p>
             <p className="text-[12px] text-gray-600 dark:text-gray-400">
               Email: petricorwellness@gmail.com
             </p>
             <p className="text-[12px] text-gray-600 dark:text-gray-400">
-              Phone: +91 7220021122
+              Phone: +91 8769565487
             </p>
           </div>
         </motion.div>

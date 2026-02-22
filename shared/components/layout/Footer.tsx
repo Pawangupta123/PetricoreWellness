@@ -143,7 +143,13 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-gray-400">
                 <MapPin className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
-                <span>A/P – Shingori, Tal – Shevgaon,<br />Dist. – Ahmednagar, Maharashtra<br />PIN – 414502</span>
+                <span>
+                  A/P – Shingori, Tal – Shevgaon,
+                  <br />
+                  Dist. – Ahmednagar, Maharashtra
+                  <br />
+                  PIN – 414502
+                </span>
               </li>
               <li>
                 <a
@@ -156,11 +162,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+91 7220021122"
+                  href="tel:+91 8769565487"
                   className="flex items-center gap-3 text-gray-400 hover:text-green-400 transition-colors"
                 >
                   <Phone className="w-5 h-5 text-green-400 flex-shrink-0" />
-                  +91 7220021122
+                  +91 8769565487
                 </a>
               </li>
             </ul>

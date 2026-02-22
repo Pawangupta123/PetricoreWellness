@@ -6,7 +6,7 @@ import Link from "next/link";
 const stats = [
   { value: "30+", label: "Products" },
   { value: "50+", label: "Distributors" },
-  { value: "20+", label: "Years Experience" },
+  { value: "10+", label: "Years Experience" },
 ];
 
 export function Hero() {
